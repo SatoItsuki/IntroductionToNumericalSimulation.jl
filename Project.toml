@@ -1,0 +1,4 @@
+name = "IntroductionToNumericalSimulation"
+uuid = "68ccf57b-5b76-490e-b23d-dff19380157a"
+authors = ["Keita Nakamura <keita.nakamura.1109@gmail.com>"]
+version = "0.1.0"
