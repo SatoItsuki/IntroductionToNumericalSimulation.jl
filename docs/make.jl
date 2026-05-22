@@ -32,6 +32,6 @@ makedocs(;
 )
 
 deploydocs(
-    repo = "github.com/KeitaNakamura/IntroductionToNumericalSimulation.jl.git",
+    repo = "github.com/SatoItsuki/IntroductionToNumericalSimulation.jl.git",
     devbranch = "main",
 )
