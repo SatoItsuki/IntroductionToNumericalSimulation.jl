@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>有限差分法による浸透流シミュレーション · シミュレーションのための情報リテラシー</title><meta name="title" content="有限差分法による浸透流シミュレーション · シミュレーションのための情報リテラシー"/><meta property="og:title" content="有限差分法による浸透流シミュレーション · シミュレーションのための情報リテラシー"/><meta property="twitter:title" content="有限差分法による浸透流シミュレーション · シミュレーションのための情報リテラシー"/><meta name="description" content="Documentation for シミュレーションのための情報リテラシー."/><meta property="og:description" content="Documentation for シミュレーションのための情報リテラシー."/><meta property="twitter:description" content="Documentation for シミュレーションのための情報リテラシー."/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.050/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">シミュレーションのための情報リテラシー</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><span class="tocitem">1</span><ul><li><a class="tocitem" href="../../1/julia_install/">Juliaのインストール</a></li><li><a class="tocitem" href="../../1/julia_repl/">REPL（Read-Eval-Print Loop）の起動</a></li><li><a class="tocitem" href="../../1/oneline_simulation/">1行シミュレーション（モンテカルロ法による円周率の計算）</a></li><li><a class="tocitem" href="../../1/howtosearch/">わからないことがあった時の調べ方</a></li><li><a class="tocitem" href="../../1/exercise/">練習</a></li></ul></li><li><span class="tocitem">2</span><ul><li><a class="tocitem" href="../../2/array/">Juliaで行列計算</a></li><li><a class="tocitem" href="../../2/broadcast/">Juliaの強力なブロードキャスト</a></li><li><a class="tocitem" href="../../2/package/">Juliaのパッケージ</a></li><li><a class="tocitem" href="../../2/plot/">Plotsパッケージ</a></li></ul></li><li><span class="tocitem">3</span><ul><li><a class="tocitem" href="../../3/vscode/">Visual Studio Code (VS Code)</a></li><li><a class="tocitem" href="../../3/utils/">Juliaの便利な機能・関数の紹介</a></li><li><a class="tocitem" href="../../3/func_if_loop/">関数・条件分岐・ループの基礎</a></li></ul></li><li><span class="tocitem">4</span><ul><li><a class="tocitem" href="../../4/time_discritization/">時間離散化とは？</a></li><li><a class="tocitem" href="../../4/freefall/">演習：ボールの自由落下シミュレーション</a></li></ul></li><li><span class="tocitem">5</span><ul><li><a class="tocitem" href="../../5/bisection_method/">二分法</a></li><li><a class="tocitem" href="../../5/holeinone/">演習：ホール・イン・ワン シミュレータ</a></li></ul></li><li><span class="tocitem">6</span><ul><li><a class="tocitem" href="../finite_difference/">有限差分法</a></li><li><a class="tocitem" href="../bvp/">境界値問題</a></li><li class="is-active"><a class="tocitem" href>有限差分法による浸透流シミュレーション</a><ul class="internal"><li><a class="tocitem" href="#支配方程式を解くという意味は？"><span>支配方程式を解くという意味は？</span></a></li><li><a class="tocitem" href="#境界条件"><span>境界条件</span></a></li><li><a class="tocitem" href="#行列を使った解き方"><span>行列を使った解き方</span></a></li><li><a class="tocitem" href="#練習"><span>練習</span></a></li></ul></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">6</a></li><li class="is-active"><a href>有限差分法による浸透流シミュレーション</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>有限差分法による浸透流シミュレーション</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/SatoItsuki/IntroductionToNumericalSimulation.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/SatoItsuki/IntroductionToNumericalSimulation.jl/blob/main/docs/src/6/seepage.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="有限差分法による浸透流シミュレーション"><a class="docs-heading-anchor" href="#有限差分法による浸透流シミュレーション">有限差分法による浸透流シミュレーション</a><a id="有限差分法による浸透流シミュレーション-1"></a><a class="docs-heading-anchor-permalink" href="#有限差分法による浸透流シミュレーション" title="Permalink"></a></h1><h2 id="支配方程式を解くという意味は？"><a class="docs-heading-anchor" href="#支配方程式を解くという意味は？">支配方程式を解くという意味は？</a><a id="支配方程式を解くという意味は？-1"></a><a class="docs-heading-anchor-permalink" href="#支配方程式を解くという意味は？" title="Permalink"></a></h2><p>ここでは，以下のような浸透流の問題を考えます。</p><div align="center">
+  <img src="../seepage.svg" width="700">
+</div><p>浸透流問題における水頭を<span>$\phi$</span>とすると，ラプラス方程式を差分化すると以下のように表されます。</p><p class="math-container">\[\phi_{i,j} = \frac{\phi_{i-1,j} + \phi_{i+1,j} + \phi_{i,j-1} + \phi_{i,j+1}}{4}\]</p><div align="center">
+  <img src="../laplace_inside.svg" width="300">
+</div><p>浸透流が上の式に支配されているということは，解析内のどこのセルの水頭<span>$\phi_{i,j}$</span>も上式が満たされる必要があることを意味します。 これは，以下のように，<strong>全てのセルの水頭に対する方程式を同時に満たす</strong>必要があることを意味します。 これは，数学的に連立方程式を解くことに他なりません。</p><p class="math-container">\[\begin{aligned}
+4\phi_{2,2} - \phi_{1,2} - \phi_{3,2} - \phi_{2,1} - \phi_{2,3} &amp;= 0 \\
+4\phi_{3,2} - \phi_{2,2} - \phi_{4,2} - \phi_{3,1} - \phi_{3,3} &amp;= 0 \\
+4\phi_{4,2} - \phi_{3,2} - \phi_{5,2} - \phi_{4,1} - \phi_{4,3} &amp;= 0 \\
+\vdots \\
+4\phi_{7,3} - \phi_{6,3} - \phi_{8,3} - \phi_{7,2} - \phi_{7,4} &amp;= 0 \\
+\vdots \\
+\end{aligned}\]</p><p>なお，境界は特別な処理が必要なので，上式からは除いています。</p><h2 id="境界条件"><a class="docs-heading-anchor" href="#境界条件">境界条件</a><a id="境界条件-1"></a><a class="docs-heading-anchor-permalink" href="#境界条件" title="Permalink"></a></h2><h3 id="流量ゼロ（ノイマン境界条件）"><a class="docs-heading-anchor" href="#流量ゼロ（ノイマン境界条件）">流量ゼロ（ノイマン境界条件）</a><a id="流量ゼロ（ノイマン境界条件）-1"></a><a class="docs-heading-anchor-permalink" href="#流量ゼロ（ノイマン境界条件）" title="Permalink"></a></h3><p>境界で水の出入りが全くない場合，その境界では流量をゼロとみなすノイマン境界条件を与えます。 水の流れは，動水勾配に従うので，動水勾配が生じないように境界セルには水頭を設定する必要があります。</p><div align="center">
+  <img src="../laplace_neumann.svg" width="300">
+</div><h3 id="既知水頭（ディリクレ境界条件）"><a class="docs-heading-anchor" href="#既知水頭（ディリクレ境界条件）">既知水頭（ディリクレ境界条件）</a><a id="既知水頭（ディリクレ境界条件）-1"></a><a class="docs-heading-anchor-permalink" href="#既知水頭（ディリクレ境界条件）" title="Permalink"></a></h3><p>水頭の値が既知の境界条件は，その境界に直接水頭の値を入力することで設定します。</p><div align="center">
+  <img src="../laplace_dirichlet.svg" width="400">
+</div><h2 id="行列を使った解き方"><a class="docs-heading-anchor" href="#行列を使った解き方">行列を使った解き方</a><a id="行列を使った解き方-1"></a><a class="docs-heading-anchor-permalink" href="#行列を使った解き方" title="Permalink"></a></h2><p>上記の連立方程式を，行列に直すと以下のように表されます。 よって，下図のように <span>$\bm{A} \bm{x} = \bm{b}$</span> の形式で行列 <span>$\bm{A}$</span> とベクトル <span>$\bm{b}$</span> を作成し，ベクトル <span>$\bm{x}$</span> を求めることでラプラス方程式を満足する解を得ることができます。</p><div align="center">
+  <img src="../linsolve.svg" width="800">
+</div><h2 id="練習"><a class="docs-heading-anchor" href="#練習">練習</a><a id="練習-1"></a><a class="docs-heading-anchor-permalink" href="#練習" title="Permalink"></a></h2><p><strong>1. 以下のソースコードを完成させ，ラプラス方程式を解きなさい</strong></p><pre><code class="language-julia hljs">using Plots
+
+function main()
+    nx = 100    # x方向の分割数
+    ny = 40     # y方向の分割数
+    N = nx * ny # 自由度の数
+    A = zeros(N, N) # 行列A
+    b = zeros(N)    # 右辺のベクトルb
+
+    # (i,j) から行列計算に用いるインデックスを計算する関数
+    linear_index(i,j) = (j-1) * nx + i
+
+    for j in 1:ny, i in 1:nx
+        k = linear_index(i, j)
+
+        if i == 1 # 左端: Neumann ∂ϕ/∂x = 0
+            A[k, k] = 1.0
+            A[k, linear_index(i+1, j)] = -1.0
+            b[k] = 0.0
+        elseif i == nx # 右端: Neumann ∂ϕ/∂x = 0
+            #
+            # ここは自分で書く
+            #
+        elseif j == 1 # 下端: Neumann ∂ϕ/∂y = 0
+            A[k, k] = 1.0
+            A[k, linear_index(i, j+1)] = -1.0
+            b[k] = 0.0
+        elseif j == ny # 上端：Dirichlet（左/右30列）と中央Neumann
+            if i &lt;= 30 # 左のDirichlet
+                A[k, k] = 1.0
+                b[k] = 10.0
+            elseif i &gt;= 70 # 右のDirichlet
+                #
+                # ここは自分で書く
+                #
+            else # 中央のNeumann
+                #
+                # ここは自分で書く
+                #
+            end
+        else # 境界以外の内部のセル
+            #
+            # ここは自分で書く
+            #
+        end
+    end
+
+    ϕ = A \ b          # 連立方程式を解く
+    reshape(ϕ, nx, ny) # (i,j) でアクセスできる形に戻す
+end
+
+ϕ = main()
+
+contour(ϕ&#39;, aspect_ratio=1, color=:coolwarm, levels=50, xlims=(0,100), ylims=(0,40))</code></pre><img src="22be8b4d.svg" alt="Example block output"/><hr/><p><strong>2. 以下のソースコードを完成させ，動水勾配のベクトルを描きなさい</strong></p><pre><code class="language-julia hljs">function plot_stream_from_potential!(ϕ)
+    nx, ny = size(ϕ)
+    u = zeros(nx, ny) # x方向の勾配
+    v = zeros(nx, ny) # y方向の勾配
+
+    # 中央差分で水頭の勾配を求める
+    xrng = 2:4:nx-1 # 動水勾配を計算するセル（x方向）
+    yrng = 2:4:ny-1 # 動水勾配を計算するセル（y方向）
+    for j in yrng, i in xrng
+        #
+        # ここは自分で書く
+        #
+    end
+
+    # 矢印プロット（quiver）
+    quiver!(repeat(1:nx, 1, ny)[xrng,yrng], repeat((1:ny)&#39;, nx, 1)[xrng,yrng], quiver=(-u[xrng,yrng],-v[xrng,yrng]), color=:black, aspect_ratio=1, arrow=:filled)
+end
+
+plot_stream_from_potential!(ϕ)</code></pre><img src="1d942a09.svg" alt="Example block output"/></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../bvp/">« 境界値問題</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.17.0 on <span class="colophon-date" title="Friday 22 May 2026 08:40">Friday 22 May 2026</span>. Using Julia version 1.12.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
